@@ -1,3 +1,6 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { MutateOptions } from "@tanstack/react-query";
+import { EyeIcon, EyeOffIcon, OrbitIcon, XIcon } from "lucide-react";
 import { cloneElement, useEffect, useState } from "react";
 import {
   useForm,
@@ -6,6 +9,16 @@ import {
   type UseFormRegisterReturn,
 } from "react-hook-form";
 import { Link, useNavigate, useOutletContext } from "react-router-dom";
+import { toast } from "react-toastify";
+import { API_MESSAGES } from "../../api/messages.api";
+import type HttpError from "../../common/classes/HttpError";
+import type { APIJSONResponse } from "../../common/types/api.types";
+import {
+  useCreateUser,
+  useDeleteUser,
+  useLoginUser,
+  useUpdateUser,
+} from "../../hooks/useUser";
 import {
   createUserSchema,
   deleteUserSchema,
@@ -17,20 +30,7 @@ import {
   type User,
   type UserInput,
   type UserModalInputs,
-} from "../schemas/User.schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  useCreateUser,
-  useDeleteUser,
-  useLoginUser,
-  useUpdateUser,
-} from "../hooks/useUser";
-import type { MutateOptions } from "@tanstack/react-query";
-import type HttpError from "../common/classes/HttpError";
-import { API_MESSAGES } from "../api/messages.api";
-import type { APIJSONResponse } from "../common/types/api.types";
-import { EyeIcon, EyeOffIcon, OrbitIcon, XIcon } from "lucide-react";
-import { toast } from "react-toastify";
+} from "../../schemas/User.schema";
 
 type UserModalMode = "cadastro" | "login" | "edição" | "exclusão";
 
